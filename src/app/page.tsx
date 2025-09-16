@@ -250,6 +250,55 @@ const users: User[] = [
 ];
 
 export default function Home() {
+
+class Vehiculo{
+  marca: string;
+  modelo: string;
+  color: string;
+
+  constructor (marca:string, modelo:string, color:string){
+    this.marca = marca;
+    this.modelo = modelo;
+    this.color = color;
+  }
+
+  acelerar (){
+    console.log(`El vehículo: ${this.marca}, modelo: ${this.modelo} ha acelerado`)
+  }
+}
+
+const v1 = new Vehiculo ("Mazda", "cx-30 2025","rojo")
+  console.log(v1.acelerar())
+  console.log(v1.color)
+
+const v2 = new Vehiculo ("Mazda", "cx-5","Blanco")
+  console.log(v2.acelerar())
+  console.log(v2.color)
+
+class Taxi extends Vehiculo {
+  licencia:boolean;
+  numTaximetro: number;
+
+  constructor (marca:string, modelo:string, color:string, licencia:boolean, numTaximetro: number){
+
+    super(marca, modelo, color)
+    this.licencia = licencia;
+    this.numTaximetro = numTaximetro;
+    this.marca = marca;
+    this.modelo = modelo;
+    this.color = color;
+  }
+
+  trabajar (){
+    return "El taxi está trabajando"
+  }
+}
+
+const t1 = new Taxi ("Hyundai","i10","Amarillo",true,1234)
+console.log(t1.acelerar())
+console.log(t1.trabajar())
+console.log(t1.numTaximetro)
+
   return (
   <div className="min-h-screen p-8">
     <main className="max-w-5xl mx-auto">
